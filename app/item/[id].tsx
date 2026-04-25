@@ -14,9 +14,17 @@ export default function ItemDetailScreen() {
 
   if (!item) {
     return (
-      <View style={styles.miss}>
-        <Text style={styles.missText}>We could not find this item.</Text>
-      </View>
+      <SafeAreaView style={styles.missScroll} edges={['bottom']}>
+        <ScrollView
+          style={styles.missFlex}
+          contentContainerStyle={styles.missContent}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          bounces
+        >
+          <Text style={styles.missText}>We could not find this item.</Text>
+        </ScrollView>
+      </SafeAreaView>
     );
   }
 
@@ -41,7 +49,12 @@ export default function ItemDetailScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={88}
       >
-        <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          contentContainerStyle={styles.body}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          bounces
+        >
           <ItemForm
             initial={item}
             submitLabel="Save changes"
@@ -60,7 +73,9 @@ export default function ItemDetailScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Theme.background },
   flex: { flex: 1 },
-  body: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 24 },
-  miss: { flex: 1, backgroundColor: Theme.background, alignItems: 'center', justifyContent: 'center', padding: 24 },
+  body: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 8, paddingBottom: 100 },
+  missScroll: { flex: 1, backgroundColor: Theme.background },
+  missFlex: { flex: 1 },
+  missContent: { flexGrow: 1, justifyContent: 'center', padding: 24, paddingBottom: 100 },
   missText: { fontSize: 16, color: Theme.textSecondary, textAlign: 'center' },
 });

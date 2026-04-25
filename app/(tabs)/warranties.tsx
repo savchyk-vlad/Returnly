@@ -36,6 +36,9 @@ export default function WarrantiesScreen() {
       data={list}
       keyExtractor={(i) => i.id}
       contentContainerStyle={list.length ? styles.list : styles.emptyList}
+      showsVerticalScrollIndicator={false}
+      bounces
+      keyboardShouldPersistTaps="handled"
       ListEmptyComponent={
         <View style={styles.empty}>
           <Text style={styles.emptyTitle}>No warranties yet</Text>
@@ -76,8 +79,8 @@ export default function WarrantiesScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: Theme.background },
-  list: { padding: 20, paddingBottom: 32 },
-  emptyList: { flexGrow: 1 },
+  list: { padding: 20, paddingBottom: 100 },
+  emptyList: { flexGrow: 1, justifyContent: 'center', padding: 20, paddingBottom: 40 },
   card: {
     backgroundColor: '#F0FDF4',
     borderRadius: 16,

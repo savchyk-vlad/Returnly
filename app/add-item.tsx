@@ -17,7 +17,12 @@ export default function AddItemScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={88}
       >
-        <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          contentContainerStyle={styles.body}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          bounces
+        >
           <View>
             <ItemForm
               blockedByLimit={!canAddMore}
@@ -39,5 +44,5 @@ export default function AddItemScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Theme.background },
   flex: { flex: 1 },
-  body: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 24 },
+  body: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 },
 });

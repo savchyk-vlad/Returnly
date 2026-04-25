@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View, Platform } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
+
 import { useItems } from '@/context/ItemsContext';
 import { FREE_TIER_MAX_ITEMS } from '@/lib/types';
 import Theme from '@/constants/Theme';
@@ -16,7 +17,13 @@ export default function SettingsScreen() {
   }, []);
 
   return (
-    <View style={styles.screen}>
+    <ScrollView
+      style={styles.scroll}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      bounces
+    >
       <View style={styles.block}>
         <Text style={styles.h}>Plan</Text>
         <Text style={styles.p}>
@@ -66,12 +73,13 @@ export default function SettingsScreen() {
         <Text style={styles.h}>About</Text>
         <Text style={styles.s}>Version {Constants.expoConfig?.version ?? '1.0.0'}</Text>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Theme.background, padding: 20, gap: 24 },
+  scroll: { flex: 1, backgroundColor: Theme.background },
+  content: { padding: 20, paddingBottom: 100, gap: 24, flexGrow: 1 },
   block: { gap: 10 },
   h: { fontSize: 13, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.6, color: Theme.textSecondary },
   p: { fontSize: 16, color: Theme.textPrimary, lineHeight: 22 },
