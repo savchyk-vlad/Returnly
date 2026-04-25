@@ -1,25 +1,35 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
+import { StatusBar } from 'expo-status-bar';
 
+import { ItemsProvider } from '@/context/ItemsContext';
 import { useColorScheme } from '@/components/useColorScheme';
+import Theme from '@/constants/Theme';
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router';
+export { ErrorBoundary } from 'expo-router';
 
 export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
   initialRouteName: '(tabs)',
 };
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
+
+const navLight = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    background: Theme.background,
+    card: Theme.background,
+    text: Theme.textPrimary,
+    border: Theme.border,
+    primary: Theme.cta,
+  },
+};
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -27,15 +37,12 @@ export default function RootLayout() {
     ...FontAwesome.font,
   });
 
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
   useEffect(() => {
     if (error) throw error;
   }, [error]);
 
   useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
-    }
+    if (loaded) SplashScreen.hideAsync();
   }, [loaded]);
 
   if (!loaded) {
@@ -46,14 +53,35 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
-
+  const colorScheme = useColorScheme() ?? 'light';
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-      </Stack>
-    </ThemeProvider>
+    <ItemsProvider>
+      <ThemeProvider value={navLight}>
+        <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+        <Stack
+          screenOptions={{
+            contentStyle: { backgroundColor: Theme.background },
+            headerStyle: { backgroundColor: Theme.background },
+            headerTitleStyle: { fontWeight: '600', color: Theme.textPrimary },
+            headerTintColor: Theme.textPrimary,
+          }}
+        >
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="add-item"
+            options={{
+              title: 'Add item',
+              presentation: 'modal',
+            }}
+          />
+          <Stack.Screen
+            name="item/[id]"
+            options={{
+              title: 'Item',
+            }}
+          />
+        </Stack>
+      </ThemeProvider>
+    </ItemsProvider>
   );
 }
